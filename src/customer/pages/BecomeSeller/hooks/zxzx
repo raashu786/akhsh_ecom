@@ -1,0 +1,49 @@
+// ✅ components/Buttons/CircularActionButton.tsx
+import React from 'react';
+import { IconButton, CircularProgress } from '@mui/material';
+import { motion } from 'framer-motion';
+
+interface CircularActionButtonProps {
+  onClick: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  icon: React.ReactNode;
+}
+
+const CircularActionButton: React.FC<CircularActionButtonProps> = ({
+  onClick,
+  disabled = false,
+  loading = false,
+  icon,
+}) => {
+  return (
+    <motion.div whileHover={{ scale: disabled ? 1 : 1.05 }} whileTap={{ scale: disabled ? 1 : 0.95 }}>
+      <IconButton
+        onClick={onClick}
+        disabled={disabled}
+        sx={{
+          height: 56,
+          width: 56,
+          border: "1px solid",
+          borderColor: "primary.main",
+          borderRadius: "50%",
+          backgroundColor: disabled ? "transparent" : "primary.main",
+          color: disabled ? "primary.main" : "white",
+          '&:hover': {
+            backgroundColor: disabled ? "transparent" : "primary.dark",
+          },
+        }}
+      >
+        {loading ? (
+          <CircularProgress size={24} color="inherit" />
+        ) : (
+          <motion.div animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
+            {icon}
+          </motion.div>
+        )}
+      </IconButton>
+    </motion.div>
+  );
+};
+
+export default CircularActionButton;
